@@ -1,0 +1,17 @@
+name: Hello CI
+
+on:
+  push:
+  workflow_dispatch:      # adds a "Run workflow" button in the UI
+
+jobs:
+  say-hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print a greeting
+        run: echo "Hello from GitHub Actions!"
+      - name: Show runner info
+        run: |
+          uname -a
+          java -version
+          echo "Branch: ${{ github.ref_name }}, commit: ${{ github.sha }}"
